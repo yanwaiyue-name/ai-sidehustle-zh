@@ -27,6 +27,6 @@ jobs:
         run: |
           ./scripts/render.ps1 -OutPath $env:RUNNER_TEMP/index.html -DocsDir $env:RUNNER_TEMP/projects
           if (-not (Test-Path $env:RUNNER_TEMP/index.html)) { throw '渲染未产出网页' }
-          $n = @(Get-ChildItem $env:RUNNER_TEMP/projects -Filter '*.md').Count
+          $n = @(Get-ChildItem $env:RUNNER_TEMP/projects -Filter '*.html').Count
           if ($n -lt 1) { throw '未生成详情页' }
           Write-Host "渲染校验通过，详情页 $n 个"
